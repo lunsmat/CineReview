@@ -1,17 +1,8 @@
 namespace CineReview.Models;
 
-class Filme 
+class Filme: Midia
 {
-    private int Id;
-    private string Titulo;
-    private int AnoLancamento;
-
-    public Filme(int id, string titulo, int ano)
-    {
-        this.Id = id;
-        this.Titulo = titulo;
-        this.AnoLancamento = ano;
-    }
+    public required int AnoLancamento { get; set; }
     
     public override string ToString()
     {
