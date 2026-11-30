@@ -1,5 +1,4 @@
-﻿using System;
-using CineReview.Models;
+﻿using CineReview.Services;  
 
 namespace CineReview;
 
@@ -7,20 +6,10 @@ class Program
 {
     public static void Main()
     {
-        var matrix = new Filme()
-        {
-            Id = 1,
-            Titulo = "Matrix",
-            AnoLancamento = 1999,
-        };
-        Console.WriteLine(matrix);
+        IMidiaService midiaService = new MemoryMidiaService();
+        IReviewService reviewService = new MemoryReviewService();
 
-        var you = new Serie()
-        {
-            Id = 2,
-            QuantidadeTemporadas = 5,
-            Titulo = "You"
-        };
-        Console.WriteLine(you);
+        var app = new Application(midiaService, reviewService);
+        app.Run();
     }
 }

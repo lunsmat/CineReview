@@ -6,8 +6,7 @@ class Filme: Midia
     
     public override string ToString()
     {
-        var resultado = string.Empty;
-        resultado += $"{this.Id} - {this.Titulo}\n";
+        var resultado = base.ToString() + '\n';
         resultado += $"Ano: {this.AnoLancamento}";
         return resultado;
     }
