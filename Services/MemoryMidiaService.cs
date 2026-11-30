@@ -39,7 +39,7 @@ class MemoryMidiaService : IMidiaService
         {
             Id = CurrentId++,
             Titulo = titulo,
-            TipoMidia = "livro", // Corrigido (estava "serie")
+            TipoMidia = "livro", 
             Autor = autor
         };
         Livros.Add(livro);
@@ -73,10 +73,10 @@ class MemoryMidiaService : IMidiaService
 
     public void MostrarMidias()
     {
-        List<Midia> midias = [.. Filmes, .. Series, .. Livros]; // Corrigido (incluído Livros)
+        List<Midia> midias = [.. Filmes, .. Series, .. Livros];
         var orderedMidias = midias.OrderBy(m => m.Id);
 
-        foreach (var midia in orderedMidias) // Corrigido (usando orderedMidias)
+        foreach (var midia in orderedMidias)
         {
             Console.WriteLine(midia.ToString());
             Console.WriteLine("-------------------------");
